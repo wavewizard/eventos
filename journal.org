@@ -1,0 +1,46 @@
+
+* TODO Ensure Indexes are created and appended properly
+There are main stream and indexed stream
+indexed streams needs to be red differently,
+   first get stream_ids and then read from them. 
+
+* TODO Implement Read Stream Forward
+Reads the specified Stream Events, Should return Ordered Events.
+
+Stream.read_stream_forward(stream_id, from, to )
+bana o streamdeki from dan to ya kadar olan eventleri getir.
+
+
+* TODO Write Test that events are updated
+
+* TODO Implement Batching in streams
+
+* Rework of Eventos
+
+We will append event in streams
+
+_append events will be written to projection_
+
+Consider multitenant feature. Both in stream and projection
+
+A stream can have a client info attached to it
+CLIENT ID STREAM_NAME AGGREGATE_ID
+
+or maybe with no client id
+
+STREAM_NAME, AGGREGATE ID
+
+new_stream(category, aggregate_id, client_id \\ nil) when client_id == nil do
+client_Id#category-aggregate_id
+end
+
+new_stream(category, aggregate_id, client_id) when client_id is binary do
+category-aggregate_id
+end
+
+Projections
+{{event_no, projection_name, batch}, events, projection_meta_data}
+
+events should be key reference to stream
+
+
